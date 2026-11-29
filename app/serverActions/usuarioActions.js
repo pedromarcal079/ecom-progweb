@@ -26,3 +26,20 @@ export async function cadastroUsuario(formData) {
     return { ok: true };
 
 } 
+
+export async function loginUsuario(formData) {
+    const email = formData.get("email");
+    const senha = formData.get("senha");
+
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: senha,
+    });
+
+    if (error) {
+        return { error: "E-mail ou senha incorretos." };
+    }
+
+    return { ok: true };
+}
