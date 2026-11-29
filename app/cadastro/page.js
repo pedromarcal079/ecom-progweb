@@ -6,12 +6,15 @@ import Link from "next/link";
 
 export default function CadastroPage() {
     const [result, setResult] = useState(null);
+    const [is_loading, setIsLoading] = useState(false);
 
     async function handleSubmit(event) {
         event.preventDefault();
 
         const formData = new FormData(event.target);
+        setIsLoading(true);
         const res = await cadastroUsuario(formData);
+        setIsLoading(false);
         setResult(res);
     
     }
@@ -32,7 +35,9 @@ export default function CadastroPage() {
                 <input type="password" id="senha" name="senha" placeholder="Escolha uma senha" minLength={6} required />
 
 
-                <button type="submit">Cadastrar</button>
+                <button type="submit" disabled={is_loading}>
+                    {is_loading ? "Carregando..." : "Cadastrar"}
+                </button>
 
             </form>
 
