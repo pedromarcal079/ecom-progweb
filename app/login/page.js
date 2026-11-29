@@ -24,7 +24,7 @@ export default function LoginPage() {
             return;
         }
 
-        router.push("/produtos");
+        router.push("/home");
         router.refresh();
     }
 
