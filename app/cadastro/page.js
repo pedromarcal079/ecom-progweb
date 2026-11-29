@@ -1,19 +1,19 @@
 "use client";
 
-export default function CadastroPage() {
+import { cadastroUsuario } from "../serverActions/usuarioActions";
+import { useState } from "react";
+import Link from "next/link";
 
-    function handleSubmit(event) {
+export default function CadastroPage() {
+    const [result, setResult] = useState(null);
+
+    async function handleSubmit(event) {
         event.preventDefault();
 
         const formData = new FormData(event.target);
-        const nome = formData.get('nome');
-        const email = formData.get('email');
-        const senha = formData.get('senha');
-
-        console.log('Nome:', nome);
-        console.log('Email:', email);
-        console.log('Senha:', senha);
-
+        const res = await cadastroUsuario(formData);
+        setResult(res);
+    
     }
 
     return (
@@ -29,12 +29,17 @@ export default function CadastroPage() {
                 <input type="email" id="email" name="email" placeholder="Digite seu email" required />
 
                 <label htmlFor="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" placeholder="Escolha uma senha" required />
+                <input type="password" id="senha" name="senha" placeholder="Escolha uma senha" minLength={6} required />
 
 
                 <button type="submit">Cadastrar</button>
 
             </form>
+
+            <Link href="/login">Já tem uma conta? Faça login</Link>
+
+            {result?.error && <p style={{ color: "red" }}>{result.error}</p>}
+            {result?.ok && <p style={{ color: "green" }}>Conta criada com sucesso!</p>}
 
         </div>
 

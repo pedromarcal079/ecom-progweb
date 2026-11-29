@@ -1,0 +1,28 @@
+"use server";
+
+import { createClient } from "../../lib/supabase/server";
+
+export async function cadastroUsuario(formData) {
+
+    const nome = formData.get('nome');
+    const email = formData.get('email');
+    const senha = formData.get('senha');
+
+    const supabase = await createClient();
+    const {data, error} = await supabase.auth.signUp({
+        email: email,
+        password: senha,
+        options: {
+            data: {
+                nome: nome
+            }
+        }
+    });
+
+    if (error) {
+        return { error: error.message };
+    }
+
+    return { ok: true };
+
+} 
