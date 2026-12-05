@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
 import FormPerfil from "./FormPerfil";
+import BotaoExcluirConta from "./ExcluirConta";
 
 export const metadata = {
     title: "Meu perfil - Minha Loja",
@@ -37,6 +38,8 @@ export default async function PerfilPage() {
 
             <h1>Meu perfil</h1>
 
+            <h2>Olá, {perfil.nome}</h2>
+
             <p>Conta criada em: {criadaEm}</p>
 
             <h2>Meus dados</h2>
@@ -44,6 +47,7 @@ export default async function PerfilPage() {
 
             <h2>Excluir conta</h2>
             <p>Depois de excluir, você não poderá mais entrar com esta conta.</p>
+            <BotaoExcluirConta />
         </div>
     );
 }
