@@ -1,25 +1,37 @@
 import Link from "next/link";
+import { createClient } from "../../lib/supabase/server";
+import { logoutUsuario } from "../serverActions/usuarioActions";
 
-export const metadata = {
-    title: "Minha Loja",
-    description: "E-commerce de loja única",
-};
+export default async function HomeLayout({ children }) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-export default function RootLayout({ children }) {
-    return (
-        <div>
+  return (
+    <div>
+      <header>
+        <p>
+          <strong>MINHA LOJA</strong>
+        </p>
+        <nav>
+          <Link href="/home">Home</Link>{" "}
+          {/* <Link href="/perfil">Perfil</Link> */}
+          {user ? (
+            <form action={logoutUsuario}>
+              <button type="submit">Sair</button>
+            </form>
+          ) : (
+            <Link href="/login">Entrar</Link>
+          )}
+        </nav>
+      </header>
 
-            <header>MINHA LOJA</header>
+      <main>{children}</main>
 
-            <main>{children}</main>
-
-            <footer>
-
-                <Link href="/home">Home</Link>  
-                {/* <Link href="/perfil">Perfil</Link> */}
-
-            </footer>
-        </div>
-
-    );
+      <footer>
+        <p>Minha Loja - projeto de Programação Web</p>
+      </footer>
+    </div>
+  );
 }
