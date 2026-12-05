@@ -16,7 +16,7 @@ export default async function HomeLayout({ children }) {
         </p>
         <nav>
           <Link href="/home">Home</Link>{" "}
-          {/* <Link href="/perfil">Perfil</Link> */}
+          <Link href="/perfil">Perfil</Link>
           {user ? (
             <form action={logoutUsuario}>
               <button type="submit">Sair</button>

@@ -33,13 +33,24 @@ export async function loginUsuario(formData) {
     const senha = formData.get("senha");
 
     const supabase = await createClient();
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
         email: email,
         password: senha,
     });
 
     if (error) {
         return { error: "E-mail ou senha incorretos." };
+    }
+
+    const { data: perfil } = await supabase
+        .from("perfis")
+        .select("ativo")
+        .eq("id", data.user.id)
+        .single();
+
+    if (perfil?.ativo === false) {
+        await supabase.auth.signOut();
+        return { error: "Esta conta foi desativada." };
     }
 
     return { ok: true };
