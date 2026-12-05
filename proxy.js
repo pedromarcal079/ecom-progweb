@@ -1,10 +1,10 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 
-const ROTAS_LOGADO = ['/checkout', '/meus-pedidos']
+const ROTAS_LOGADO = ['/checkout', '/meus-pedidos', '/perfil']
 const ROTAS_ADMIN = ['/admin']
 
-export async function middleware(request) {
+export async function proxy(request) {
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -51,7 +51,7 @@ export async function middleware(request) {
 
     if (!perfil?.is_admin) {
       const url = request.nextUrl.clone()
-      url.pathname = '/'
+      url.pathname = '/home'
       return NextResponse.redirect(url)
     }
   }
@@ -60,5 +60,10 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/checkout/:path*', '/meus-pedidos/:path*'],
+  matcher: [
+    '/admin/:path*',
+    '/checkout/:path*',
+    '/meus-pedidos/:path*',
+    '/perfil/:path*',
+  ],
 }
