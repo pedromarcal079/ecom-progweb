@@ -2,9 +2,11 @@
 
 import { cadastroUsuario } from "../serverActions/usuarioActions";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function CadastroPage() {
+    const router = useRouter();
     const [result, setResult] = useState(null);
     const [is_loading, setIsLoading] = useState(false);
 
@@ -16,7 +18,11 @@ export default function CadastroPage() {
         const res = await cadastroUsuario(formData);
         setIsLoading(false);
         setResult(res);
-    
+
+        if (res?.ok) {
+            router.push("/home");
+            router.refresh();
+        }
     }
 
     return (
@@ -44,7 +50,6 @@ export default function CadastroPage() {
             <Link href="/login">Já tem uma conta? Faça login</Link>
 
             {result?.error && <p style={{ color: "red" }}>{result.error}</p>}
-            {result?.ok && <p style={{ color: "green" }}>Conta criada com sucesso!</p>}
 
         </div>
 
