@@ -44,7 +44,7 @@ export async function loginUsuario(formData) {
 
     const { data: perfil } = await supabase
         .from("perfis")
-        .select("ativo")
+        .select("ativo, is_admin")          // ← MUDOU: agora também pede o is_admin
         .eq("id", data.user.id)
         .single();
 
@@ -53,7 +53,7 @@ export async function loginUsuario(formData) {
         return { error: "Esta conta foi desativada." };
     }
 
-    return { ok: true };
+    return { ok: true, admin: perfil?.is_admin === true };   // ← MUDOU: avisa se é admin
 }
 
 export async function logoutUsuario() {

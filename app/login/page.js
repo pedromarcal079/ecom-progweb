@@ -24,7 +24,7 @@ export default function LoginPage() {
             return;
         }
 
-        router.push("/home");
+        router.push(res.admin ? "/admin/produtos" : "/home");
         router.refresh();
     }
 
