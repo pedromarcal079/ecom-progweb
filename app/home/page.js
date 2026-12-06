@@ -1,21 +1,27 @@
-import { createClient } from '../../lib/supabase/server'
+import { createClient } from "../../lib/supabase/server";
+import CardProduto from "../components/CardProduto";
 
-export default async function Produtos() {
-  const supabase = await createClient()
-  const { data: produtos, error } = await supabase.from('produtos').select('*')
+export default async function HomePage() {
+    const supabase = await createClient();
 
-  if (error) {
-    return <p>Erro: {error.message}</p>
-  }
+    const { data: produtos, error } = await supabase
+        .from("produtos")
+        .select("*")
+        .order("nome");
 
-  return (
-    <div>
-      <h1>Produtos</h1>
-      {produtos.map((p) => (
-        <div key={p.id}>
-          {p.nome} --- R$ {p.preco}
+    if (error) {
+        return <p>Erro: {error.message}</p>;
+    }
+
+    return (
+        <div>
+            <h1>Produtos</h1>
+
+            {produtos.length === 0 && <p>Nenhum produto disponível.</p>}
+
+            {produtos.map((p) => (
+                <CardProduto key={p.id} produto={p} />
+            ))}
         </div>
-      ))}
-    </div>
-  )
+    );
 }
