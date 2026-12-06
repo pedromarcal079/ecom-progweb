@@ -4,7 +4,7 @@ import { createClient } from "../../../../lib/supabase/server";
 import FormProduto from "../FormProduto";
 
 export default async function EditarProduto({ params }) {
-    // no Next 15/16, params é uma Promise (como na receita 21)
+
     const { id } = await params;
 
     const supabase = await createClient();
@@ -24,9 +24,6 @@ export default async function EditarProduto({ params }) {
     return (
         <div>
             <h1>Editar produto</h1>
-            <p>
-                <Link href="/admin/produtos">← Voltar</Link>
-            </p>
 
             <FormProduto produto={produto} categorias={categorias} />
         </div>

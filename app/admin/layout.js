@@ -5,10 +5,6 @@ export default function AdminLayout({ children }) {
         <div>
             <aside>
                 <p><strong>Painel admin</strong></p>
-                <nav>
-                    <Link href="/admin/produtos">Produtos</Link>{" "}
-                    <Link href="/home">Voltar para a loja</Link>
-                </nav>
             </aside>
 
             <section>{children}</section>

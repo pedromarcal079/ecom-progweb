@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { loginUsuario } from "../serverActions/usuarioActions";
+import Link from "next/link";
 
 export default function LoginPage() {
     const router = useRouter();
@@ -43,6 +44,8 @@ export default function LoginPage() {
                     {isLoading ? "Carregando..." : "Entrar"}
                 </button>
             </form>
+
+            <Link href="/cadastro">Não tem uma conta? Cadastre-se</Link>
 
             {erro && <p style={{ color: "red" }}>{erro}</p>}
         </div>
