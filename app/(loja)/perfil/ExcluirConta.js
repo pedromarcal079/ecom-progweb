@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { excluirConta } from "../serverActions/perfilActions";
+import { excluirConta } from "../../serverActions/perfilActions";
 
 export default function BotaoExcluirConta() {
     const router = useRouter();

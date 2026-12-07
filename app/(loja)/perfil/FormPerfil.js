@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { editarPerfil } from "../serverActions/perfilActions";
+import { editarPerfil } from "../../serverActions/perfilActions";
 
 export default function FormPerfil({ nome, email }) {
     const router = useRouter();

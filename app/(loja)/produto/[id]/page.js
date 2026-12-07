@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createPublicClient } from "../../../lib/supabase/publico";
+import { createPublicClient } from "../../../../lib/supabase/publico";
 
 export async function generateStaticParams() {
     const supabase = createPublicClient();

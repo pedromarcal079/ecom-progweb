@@ -1,7 +1,7 @@
 import Form from "next/form";
 import Link from "next/link";
-import { createClient } from "../../lib/supabase/server";
-import CardProduto from "../components/CardProduto";
+import { createClient } from "../../../lib/supabase/server";
+import CardProduto from "../../components/CardProduto";
 
 export default async function HomePage({ searchParams }) {
     const { busca } = await searchParams;
