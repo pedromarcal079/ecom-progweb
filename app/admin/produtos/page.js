@@ -2,6 +2,10 @@ import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
 import BotaoExcluir from "./BotaoExcluir";
 
+export const metadata = {
+    title: "Produtos",
+};
+
 export default async function AdminProdutos() {
     const supabase = await createClient();
 

@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { createClient } from "../../../../lib/supabase/server";
 import FormProduto from "../FormProduto";
 
+export const metadata = {
+    title: "Editar produto",
+};
+
 export default async function EditarProduto({ params }) {
 
     const { id } = await params;

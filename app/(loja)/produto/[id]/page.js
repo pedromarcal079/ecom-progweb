@@ -9,6 +9,27 @@ export async function generateStaticParams() {
     return (produtos ?? []).map((p) => ({ id: String(p.id) }));
 }
 
+export async function generateMetadata({ params }) {
+    const { id } = await params;
+    const supabase = createPublicClient();
+    const { data: produto } = await supabase
+        .from("produtos")
+        .select("nome")
+        .eq("id", id)
+        .single();
+
+    if (!produto) {
+        return {
+            title: "Produto não encontrado",
+        };
+    }
+
+    return {
+        title: produto.nome,
+        description: `Veja detalhes de ${produto.nome} na Minha Loja.`,
+    };
+}
+
 export default async function ProdutoPage({ params }) {
     const { id } = await params;
 

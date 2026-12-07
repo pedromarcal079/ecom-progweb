@@ -1,6 +1,13 @@
 import Cabecalho from "../components/Cabecalho";
 import Rodape from "../components/Rodape";
 
+export const metadata = {
+    title: {
+        default: "Minha Loja",
+        template: "%s - Minha Loja",
+    },
+};
+
 export default function LojaLayout({ children }) {
     return (
         <div className="flex min-h-screen flex-col">

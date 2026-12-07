@@ -2,6 +2,10 @@ import Link from "next/link";
 import { createClient } from "../../../../lib/supabase/server";
 import FormProduto from "../FormProduto";
 
+export const metadata = {
+    title: "Novo produto",
+};
+
 export default async function NovoProduto() {
     const supabase = await createClient();
     const { data: categorias } = await supabase.from("categorias").select("*").order("nome");

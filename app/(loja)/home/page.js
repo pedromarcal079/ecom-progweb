@@ -3,6 +3,10 @@ import Link from "next/link";
 import { createClient } from "../../../lib/supabase/server";
 import CardProduto from "../../components/CardProduto";
 
+export const metadata = {
+    title: "Home",
+};
+
 export default async function HomePage({ searchParams }) {
     const { busca } = await searchParams;
     const termo = busca?.trim();

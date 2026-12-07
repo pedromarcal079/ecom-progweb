@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { logoutUsuario } from "../serverActions/usuarioActions";
 
+export const metadata = {
+    title: {
+        default: "Painel admin - Minha Loja",
+        template: "%s - Admin - Minha Loja",
+    },
+};
+
 export default function AdminLayout({ children }) {
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">

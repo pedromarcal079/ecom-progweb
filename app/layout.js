@@ -1,5 +1,10 @@
 import "./globals.css";
 
+export const metadata = {
+  title: "Minha Loja",
+  description: "E-commerce de loja única - projeto de Programação Web",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
