@@ -134,7 +134,7 @@ export async function editarProduto(id, formData) {
     }
 
     revalidatePath("/admin/produtos");
-    revalidatePath("/produtos");
+    revalidatePath("/home");
     revalidatePath(`/produto/${id}`);
     return { ok: true };
 }
@@ -154,6 +154,7 @@ export async function excluirProduto(id) {
     }
 
     revalidatePath("/admin/produtos");
-    revalidatePath("/produtos");
+    revalidatePath("/home");
+    revalidatePath(`/produto/${id}`);
     return { ok: true };
 }
