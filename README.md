@@ -210,6 +210,5 @@ supabase/
 6. **SSG (produção):** rode `npm run build` e `npm run start`; abra um produto, edite esse produto no admin e veja a atualização da página `/produto/[id]` após a revalidação.
 
 ## 11. Integrantes
-- (preencher)
-- (preencher)
-- (preencher)
+-  HENDERSON EMANUEL BERNARDO DE MEDEIROS - 20250031156 
+-  PEDRO WILLIAM AZEVÊDO MARÇAL DE ARAUJO - 20250033393 
