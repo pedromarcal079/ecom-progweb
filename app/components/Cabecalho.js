@@ -58,31 +58,47 @@ export default function Cabecalho() {
     }, []);
 
     return (
-        <header>
-            <p>
-                <strong>Minha Loja</strong>
-            </p>
+        <header className="border-b border-slate-200 bg-white">
+            <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-lg font-semibold tracking-tight text-slate-900">
+                    <strong>Minha Loja</strong>
+                </p>
 
-            <nav>
-                <Link href="/home">Home</Link>
+                <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                    <Link href="/home" className="rounded text-slate-700 underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                        Home
+                    </Link>
 
-                {!carregando && usuario && (
-                    <>
-                        <Link href="/perfil">Perfil</Link>
-                        {isAdmin && <Link href="/admin/produtos">Admin</Link>}
-                        <form action={logoutUsuario}>
-                            <button type="submit">Sair</button>
-                        </form>
-                    </>
-                )}
+                    {!carregando && usuario && (
+                        <>
+                            <Link href="/perfil" className="rounded text-slate-700 underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                Perfil
+                            </Link>
+                            {isAdmin && (
+                                <Link href="/admin/produtos" className="rounded text-slate-700 underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                    Admin
+                                </Link>
+                            )}
+                            <form action={logoutUsuario}>
+                                <button type="submit" className="rounded bg-slate-100 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                    Sair
+                                </button>
+                            </form>
+                        </>
+                    )}
 
-                {!carregando && !usuario && (
-                    <>
-                        <Link href="/login">Entrar</Link>
-                        <Link href="/cadastro">Cadastrar</Link>
-                    </>
-                )}
-            </nav>
+                    {!carregando && !usuario && (
+                        <>
+                            <Link href="/login" className="rounded text-slate-700 underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                Entrar
+                            </Link>
+                            <Link href="/cadastro" className="rounded bg-emerald-600 px-3 py-1.5 font-medium text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                Cadastrar
+                            </Link>
+                        </>
+                    )}
+                </nav>
+            </div>
         </header>
     );
 }
