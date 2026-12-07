@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 
-const ROTAS_LOGADO = ['/checkout', '/meus-pedidos', '/perfil']
+const ROTAS_LOGADO = ['/perfil']
 const ROTAS_ADMIN = ['/admin']
 
 export async function proxy(request) {
@@ -42,14 +42,20 @@ export async function proxy(request) {
     return NextResponse.redirect(url)
   }
 
-  if (precisaAdmin && user) {
+  if ((precisaLogin || precisaAdmin) && user) {
     const { data: perfil } = await supabase
       .from('perfis')
-      .select('is_admin')
+      .select('is_admin, ativo')
       .eq('id', user.id)
       .single()
 
-    if (!perfil?.is_admin) {
+    if (perfil?.ativo === false) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/login'
+      return NextResponse.redirect(url)
+    }
+
+    if (precisaAdmin && !perfil?.is_admin) {
       const url = request.nextUrl.clone()
       url.pathname = '/home'
       return NextResponse.redirect(url)
@@ -62,8 +68,6 @@ export async function proxy(request) {
 export const config = {
   matcher: [
     '/admin/:path*',
-    '/checkout/:path*',
-    '/meus-pedidos/:path*',
     '/perfil/:path*',
   ],
 }
