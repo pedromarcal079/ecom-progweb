@@ -1,5 +1,18 @@
 # Minha Loja (e-commerce de loja única)
 
+## Primeiro prompt usado na criação do projeto
+Devo fazer um projeto de Programação Web com javascript e react(next.js). e a ideia do meu grupo é fazer um e-commerce, mas que não seja um marketplace, um e-commerce de uma loja só, com os produtos apenas daquela loja.
+A regras/diretrizes do meu projeto são:
+
+Usar assuntos da receita 13 a 21(as receitas são os assuntos aprendidos em sala)
+Usar banco de dados(Queremos SupaBase)
+Fazer nossa própria API ou usar ServerAction. (não sabemos qual usar)
+Implementar ao meNos uma operação CRUD
+Implementar autenticação
+Implementar ao menos 1 página/funcionalidade Restrita
+
+Segundo essas regras quero que você diga o que devemos fazer, e que tipo de escolhas fazer.
+
 ## 1. Visão geral
 Este projeto é um e-commerce de loja única feito para a disciplina de Programação Web. A ideia é simples: a vitrine mostra os produtos da loja e só o administrador cadastra/edita/exclui produtos pelo painel.
 
